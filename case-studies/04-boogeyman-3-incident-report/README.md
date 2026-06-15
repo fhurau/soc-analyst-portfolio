@@ -12,8 +12,8 @@ The content is written as a professional SOC incident report rather than a chall
 | --- | --- |
 | Case ID | `LAB-BM3-001` |
 | Environment | Defensive security training lab |
-| Severity | Critical |
-| Classification | Multi-stage intrusion with potential enterprise impact |
+| Severity | High |
+| Classification | Multi-stage endpoint compromise |
 | Status | Investigation complete |
 | Primary user | `EXEC-USER-01` |
 | Initial endpoint | `EXEC-WS-01` |

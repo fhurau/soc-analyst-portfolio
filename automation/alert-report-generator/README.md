@@ -34,7 +34,7 @@ py report_generator.py
 
 Enter a value at each prompt. Severity accepts only `Low`, `Medium`, `High`, or `Critical`; capitalization is normalized automatically.
 
-The generated Markdown file is saved in the current directory.
+The generated Markdown file is saved in the current directory. Run the script from `automation/alert-report-generator/` if reports should be created beside the project files.
 
 ## Example Usage
 
@@ -58,7 +58,11 @@ Report created: suspicious-powershell-execution-20260615-143025.md
 suspicious-powershell-execution-20260615-143025.md
 ```
 
-The title is converted to a safe lowercase filename, and the timestamp prevents reports from overwriting one another.
+The title is converted to a safe lowercase filename. If a report with the same timestamp already exists, the script adds a numeric suffix instead of overwriting it.
+
+## Output Handling
+
+The report contains the values entered by the analyst. Use sanitized or authorized data, review the generated content before sharing it, and do not enter credentials, tokens, or other secrets.
 
 ## Project Note
 

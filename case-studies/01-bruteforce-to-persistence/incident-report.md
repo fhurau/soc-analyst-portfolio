@@ -9,8 +9,8 @@
 | Classification | Simulated account compromise and persistence |
 | Environment | Isolated Windows security lab |
 | Detection source | Windows Security Event Log ingested into Splunk |
-| Investigation status | Closed |
-| Analyst verdict | True positive - malicious lab activity confirmed |
+| Status | Investigation complete |
+| Analyst verdict | True positive: simulated malicious activity confirmed |
 
 ## Executive Summary
 

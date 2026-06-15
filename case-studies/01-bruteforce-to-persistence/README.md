@@ -13,7 +13,7 @@ The activity was assessed as a simulated account compromise followed by an attem
 | Case ID | `LAB-IR-001` |
 | Environment | Isolated Windows security lab |
 | Severity | High |
-| Status | Closed - malicious lab activity confirmed |
+| Status | Investigation complete |
 | Primary host | `LAB-WS01` |
 | Targeted account | `lab.user` |
 | Source IP | `198.51.100.24` |

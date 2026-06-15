@@ -37,6 +37,25 @@ def create_safe_slug(title: str) -> str:
     return slug or "incident-report"
 
 
+def escape_table_value(value: str) -> str:
+    """Escape characters that could break a Markdown table cell."""
+    return value.replace("\\", "\\\\").replace("|", "\\|")
+
+
+def create_output_path(title: str, generated_at: datetime) -> Path:
+    """Create a timestamped path without overwriting an existing report."""
+    timestamp = generated_at.strftime("%Y%m%d-%H%M%S")
+    base_name = f"{create_safe_slug(title)}-{timestamp}"
+    output_path = Path.cwd() / f"{base_name}.md"
+    counter = 2
+
+    while output_path.exists():
+        output_path = Path.cwd() / f"{base_name}-{counter}.md"
+        counter += 1
+
+    return output_path
+
+
 def build_report(
     alert_title: str,
     severity: str,
@@ -49,6 +68,9 @@ def build_report(
 ) -> str:
     """Build the Markdown report content."""
     generated_time = generated_at.astimezone().strftime("%Y-%m-%d %H:%M:%S %Z")
+    table_title = escape_table_value(alert_title)
+    table_host = escape_table_value(affected_host)
+    table_user = escape_table_value(affected_user)
 
     return f"""# Incident Report: {alert_title}
 
@@ -56,7 +78,7 @@ def build_report(
 
 | Field | Value |
 | --- | --- |
-| Alert title | {alert_title} |
+| Alert title | {table_title} |
 | Severity | {severity} |
 | Report generated | {generated_time} |
 | Status | Under review |
@@ -69,8 +91,8 @@ A security alert titled **{alert_title}** was reviewed and assigned a severity o
 
 | Entity | Value |
 | --- | --- |
-| Host | {affected_host} |
-| User | {affected_user} |
+| Host | {table_host} |
+| User | {table_user} |
 
 ## Evidence Summary
 
@@ -104,9 +126,7 @@ def main() -> None:
     recommended_response = ask_required("Recommended response: ")
 
     generated_at = datetime.now().astimezone()
-    timestamp = generated_at.strftime("%Y%m%d-%H%M%S")
-    filename = f"{create_safe_slug(alert_title)}-{timestamp}.md"
-    output_path = Path.cwd() / filename
+    output_path = create_output_path(alert_title, generated_at)
 
     report = build_report(
         alert_title=alert_title,

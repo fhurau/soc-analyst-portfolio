@@ -5,8 +5,8 @@
 | Field | Value |
 | --- | --- |
 | Case ID | `LAB-BM3-001` |
-| Severity | Critical |
-| Classification | Multi-stage intrusion with potential enterprise impact |
+| Severity | High |
+| Classification | Multi-stage endpoint compromise |
 | Status | Investigation complete |
 | Environment | Defensive security training lab |
 | Data sources | SIEM, Sysmon, process, command-line, authentication, and network telemetry |
@@ -18,7 +18,7 @@ A high-value employee received a phishing email containing a malicious attachmen
 
 The investigation expanded to credential-related activity, authentication events, potential remote-service use, and possible impact behavior. The evidence confirmed phishing-led endpoint compromise and system-binary proxy execution. Credential access, lateral movement, and ransomware-like impact were treated as high-priority investigative hypotheses unless supported by direct event evidence.
 
-The incident was rated **Critical** because successful compromise of a high-value user was followed by multi-stage execution and indicators that could affect additional systems or business availability.
+The incident was rated **High** because a high-value user's endpoint was compromised and multi-stage execution was confirmed. Credential access, lateral movement, and business impact would justify escalation only if corroborating evidence confirmed those behaviors.
 
 ## Affected Entities
 
@@ -111,7 +111,7 @@ Confirmed behavior maps to spearphishing attachment, malicious-file user executi
 | Credential compromise | Suspected; technique depends on the accessed source |
 | Business availability | At risk due to possible impact-stage activity |
 | Data encryption | Not confirmed in the public evidence |
-| Overall risk | Critical |
+| Overall risk | High |
 
 ## Analyst Verdict
 

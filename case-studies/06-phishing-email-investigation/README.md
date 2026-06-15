@@ -14,7 +14,7 @@ The email was assessed as a phishing attempt. No attachment was present, and the
 | Environment | Isolated email-analysis lab |
 | Severity | Medium |
 | Classification | Credential-phishing attempt |
-| Status | Closed - contained before confirmed user interaction |
+| Status | Investigation complete |
 | Recipient | `finance.user@corp.example` |
 | Sender | `billing@billing-alert.example` |
 | Confidence | High |

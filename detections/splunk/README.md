@@ -1,5 +1,9 @@
 # Splunk Detections
 
-This directory is reserved for Splunk detection queries developed and validated as part of the portfolio.
+Splunk detection searches that implement and contextualize portfolio detection logic.
 
-No detection queries have been added.
+| Search | Data Source | Purpose |
+| --- | --- | --- |
+| [New Local User Account Created](new-local-user-created.spl) | Windows Security Event ID `4720` | Surface account creation for analyst review |
+
+Before deployment, update the index, sourcetype, and field mappings. Tune authorized administrators, provisioning tools, deployment workflows, and domain-controller activity according to the environment.

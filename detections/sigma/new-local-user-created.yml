@@ -1,14 +1,17 @@
-# Detects Windows Security Event ID 4720. This event should be reviewed
-# against approved account-provisioning activity and authorized administrators.
+# Event ID 4720 records account creation. Apply this rule to member systems
+# when the objective is to monitor local accounts, and handle domain controllers
+# separately according to the environment's identity-monitoring requirements.
 title: New Local User Account Created
 id: 5238839a-3474-418a-8b0b-c6f56492bc48
 status: test
-description: Detects the creation of a new local user account through Windows Security Event ID 4720. Adversaries may create local accounts to maintain persistence.
+description: Detects Windows Security Event ID 4720 on systems monitored for local account creation. Unexpected accounts may provide an alternate access path for persistence.
 author: Yudha
 date: 2026-06-15
+modified: 2026-06-15
 logsource:
     product: windows
     service: security
+    definition: Apply to member workstations and servers for local-account monitoring; review domain-controller events separately.
 detection:
     selection:
         EventID: 4720
@@ -25,6 +28,7 @@ falsepositives:
     - Authorized account creation by system administrators
     - Accounts created by approved identity-management or provisioning tools
     - Expected account creation during system deployment or maintenance
+    - Domain account creation when the rule is applied to domain-controller logs
 level: medium
 tags:
     - attack.persistence

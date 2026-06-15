@@ -7,7 +7,7 @@
 | Case ID | `LAB-PHISH-001` |
 | Severity | Medium |
 | Classification | Credential-phishing attempt |
-| Status | Closed - contained |
+| Status | Investigation complete |
 | Environment | Isolated email-analysis lab |
 | Detection source | User-reported suspicious email |
 | Analyst confidence | High |
