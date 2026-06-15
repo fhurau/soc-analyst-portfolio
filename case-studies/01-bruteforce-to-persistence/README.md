@@ -6,7 +6,7 @@ This lab case study documents an investigation into repeated Windows logon failu
 
 The activity was assessed as a simulated account compromise followed by an attempt to establish persistence.
 
-## Incident Summary
+## Case Summary
 
 | Field | Value |
 | --- | --- |
@@ -22,7 +22,7 @@ The activity was assessed as a simulated account compromise followed by an attem
 
 All entity names, timestamps, addresses, and event details in this case study are synthetic lab values. The IP address is from a range reserved for documentation.
 
-## Investigation Path
+## Investigation Scope
 
 1. Identified repeated Event ID `4625` logon failures targeting `lab.user`.
 2. Correlated a subsequent Event ID `4624` successful logon from the same source.
@@ -30,13 +30,13 @@ All entity names, timestamps, addresses, and event details in this case study ar
 4. Reviewed the sequence, affected entities, logon type, and account-creation context.
 5. Classified the activity and developed containment and hardening recommendations.
 
-## Case Files
+## Documents
 
 - [Incident Report](incident-report.md)
 - [Splunk Queries](splunk-queries.md)
 - [MITRE ATT&CK Mapping](mitre-mapping.md)
 - [Recommendations](recommendations.md)
 
-## Scope Note
+## Publication Note
 
 This case study demonstrates an investigation workflow using lab-generated telemetry. It does not represent a real organization, user, system, or security incident.

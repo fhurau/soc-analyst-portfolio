@@ -29,7 +29,7 @@
 - Normalize timestamps and entity fields for cross-source correlation.
 - Maintain sufficient retention to investigate delayed or multi-stage intrusions.
 
-## Detection Engineering
+## Detection Improvements
 
 - Correlate inbound attachments with document execution and suspicious child processes.
 - Alert on trusted Windows binaries launched with uncommon parents, arguments, file paths, or network behavior.

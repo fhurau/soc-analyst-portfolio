@@ -28,7 +28,7 @@ The shared source, targeted account, short event sequence, and unauthorized acco
 | Source IP | `198.51.100.24` | Documentation-range address representing the source |
 | Logon type | `10` | RemoteInteractive logon in this lab scenario |
 
-## Timeline
+## Timeline Reconstruction
 
 All timestamps are synthetic and shown in UTC.
 
@@ -40,7 +40,7 @@ All timestamps are synthetic and shown in UTC.
 | 2026-05-14 09:18:07 | `4720` | Local account `svc_backup_lab` created on `LAB-WS01` |
 | 2026-05-14 09:22:30 | Analyst action | Lab host isolated and investigation initiated |
 
-## Evidence
+## Evidence Reviewed
 
 ### Authentication Failures
 
@@ -79,7 +79,11 @@ The creation of `svc_backup_lab` less than two minutes after authentication is n
 
 No conclusion is made about malware execution, privilege escalation, lateral movement, or data access because those behaviors are outside the available evidence. Additional endpoint and network telemetry would be required to assess them.
 
-## Verdict
+## MITRE ATT&CK Mapping
+
+The observed behavior maps to password guessing, use of a valid local account, and creation of a local account for persistence. See [MITRE ATT&CK Mapping](mitre-mapping.md) for the evidence rationale and confidence assigned to each technique.
+
+## Analyst Verdict
 
 **True positive: simulated malicious activity confirmed.**
 
@@ -89,22 +93,27 @@ The evidence supports the following sequence:
 2. A guessed or otherwise obtained credential enabled a successful remote logon.
 3. The resulting session created a new local account for persistence.
 
-## Immediate Response
+## Containment Recommendations
 
-- Isolated `LAB-WS01` from the lab network.
-- Disabled `lab.user` and `svc_backup_lab`.
-- Reset the targeted account credential.
-- Preserved relevant Windows Security events for review.
-- Searched for use of both accounts on other lab systems.
+- Isolate `LAB-WS01` from the lab network.
+- Disable `lab.user` and `svc_backup_lab`.
+- Reset the targeted account credential and revoke active sessions.
+- Preserve relevant Windows Security events for review.
+- Search for use of both accounts on other lab systems.
 
-## Remediation
+## Remediation Recommendations
 
 - Enforce multi-factor authentication for remote access.
 - Review account lockout and authentication throttling controls.
 - Restrict remote logon rights to approved users and systems.
-- Alert on bursts of Event ID `4625` followed by Event ID `4624`.
-- Alert on Event ID `4720`, especially after suspicious authentication.
 - Review local Administrators group membership and other account changes.
 - Validate that the host is clean before restoring access.
+
+## Detection Improvements
+
+- Alert on bursts of Event ID `4625` followed by Event ID `4624` for the same account, source, and host.
+- Increase alert priority when Event ID `4720` follows suspicious authentication.
+- Monitor newly created accounts for subsequent logons or privileged group membership.
+- Baseline authorized account creation to support false-positive reduction.
 
 See [Recommendations](recommendations.md) for prioritized actions.

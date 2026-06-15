@@ -45,7 +45,7 @@ The content is written as a professional SOC incident report rather than a chall
 - ELK/Kibana-style log analysis
 - Process lineage investigation
 - LOLBIN abuse detection
-- Credential theft investigation
+- Credential-access investigation
 - Lateral movement analysis
 - Full attack-chain reconstruction
 - Incident impact assessment

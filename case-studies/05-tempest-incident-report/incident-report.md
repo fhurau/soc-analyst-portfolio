@@ -81,6 +81,18 @@ The delivery source does not by itself establish phishing or drive-by compromise
 
 The public evidence does not independently establish persistence, privilege escalation, credential access, lateral movement, collection, exfiltration, or destructive impact.
 
+## Timeline Reconstruction
+
+The reconstructed sequence begins with browser delivery, continues through Microsoft Word and command execution, and ends with correlated file, DNS, and network activity. See [Incident Timeline](timeline.md).
+
+## Evidence Reviewed
+
+The investigation reviewed browser download artifacts, Sysmon and Windows events, process lineage, file creation, DNS indicators, and packet-capture data. See [Evidence Reviewed](evidence-reviewed.md) for the correlation method and evidence limitations.
+
+## MITRE ATT&CK Mapping
+
+Confirmed behavior maps to malicious-file user execution and command or scripting activity. Initial access, masquerading, application-layer C2, and DNS C2 remain unresolved or conditional. See [MITRE ATT&CK Mapping](mitre-mapping.md).
+
 ## Impact Assessment
 
 | Impact Area | Assessment |
@@ -92,21 +104,36 @@ The public evidence does not independently establish persistence, privilege esca
 | Data loss | Not established |
 | Business risk | High due to successful code execution and external communication |
 
-## Verdict
+## Analyst Verdict
 
 **True positive: malicious document-led workstation compromise.**
 
 Confidence is **High** because browser, file, process, Windows event, DNS, and packet-capture evidence support a consistent attack chain. Initial-access classification and specific C2 behavior remain dependent on additional evidence. No threat-actor attribution is made.
 
-## Response Actions
+## Containment Recommendations
 
 - Isolate `LAB-WS-01` while preserving forensic evidence.
 - Quarantine the document and block validated download and network indicators.
 - Preserve browser history, downloaded files, Sysmon events, Windows logs, DNS data, and PCAP.
 - Search for matching files, hashes, process lineage, commands, domains, and destinations across the environment.
 - Secure `LAB-USER-01` and revoke active sessions if credential exposure cannot be excluded.
+
+## Remediation Recommendations
+
 - Rebuild or restore the endpoint if system integrity cannot be demonstrated.
+- Restrict active content in internet-originated documents.
+- Apply endpoint controls to risky Office child processes and script interpreters.
+- Rotate credentials and secrets accessible from the affected system.
 - Monitor the restored host and user for recurrence.
+
+## Detection Improvements
+
+- Alert when Microsoft Word spawns command shells, script interpreters, or unusual binaries.
+- Correlate browser downloads with document execution and child-process activity.
+- Detect files created by suspicious descendants of Office applications.
+- Correlate endpoint execution with DNS and outbound network activity.
+
+See [Recommendations](recommendations.md) for prioritized controls and validation actions.
 
 ## Scope and Publication Limitations
 

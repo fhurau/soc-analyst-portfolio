@@ -1,5 +1,5 @@
-# PowerShell Data Exfiltration
+# Reserved Case Study: PowerShell Data Exfiltration
 
-Placeholder for a future case study covering the investigation of suspicious PowerShell activity associated with potential data exfiltration.
+This directory is reserved for a future investigation of suspicious PowerShell activity and potential data exfiltration.
 
-No investigation evidence or findings have been added.
+No incident report, evidence, verdict, ATT&CK mapping, or recommendations have been published. It should not be interpreted as completed portfolio evidence.

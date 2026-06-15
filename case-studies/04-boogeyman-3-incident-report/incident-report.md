@@ -89,6 +89,18 @@ The reconstructed attack chain was:
 
 The public evidence confirms compromise and staged execution. Credential dumping, password-store access, lateral movement, and data encryption remain conditional unless the underlying event set directly demonstrates those behaviors.
 
+## Timeline Reconstruction
+
+The reconstructed sequence traces phishing delivery, malicious-file execution, trusted-binary abuse, staged payload activity, credential-related investigation, possible remote-service activity, and impact assessment. See [Incident Timeline](timeline.md).
+
+## Evidence Reviewed
+
+The investigation correlated SIEM and Kibana data, Sysmon process creation, command lines, attachment execution, authentication events, remote-service indicators, and file-impact telemetry. See [Evidence Reviewed](evidence-reviewed.md).
+
+## MITRE ATT&CK Mapping
+
+Confirmed behavior maps to spearphishing attachment, malicious-file user execution, and system-binary proxy execution. Credential access, remote services, and encryption for impact remain conditional. See [MITRE ATT&CK Mapping](mitre-mapping.md).
+
 ## Impact Assessment
 
 | Impact Area | Assessment |
@@ -101,13 +113,13 @@ The public evidence confirms compromise and staged execution. Credential dumping
 | Data encryption | Not confirmed in the public evidence |
 | Overall risk | Critical |
 
-## Verdict
+## Analyst Verdict
 
 **True positive: phishing-led, multi-stage endpoint compromise.**
 
 Confidence is **High** for the initial access, user execution, trusted-binary abuse, and staged payload activity. Confidence for credential access, lateral movement, and impact depends on the specific private telemetry supporting each behavior. No threat-actor attribution is made.
 
-## Response Actions
+## Containment Recommendations
 
 - Isolate `EXEC-WS-01` and any host with corroborated lateral activity.
 - Disable or restrict affected accounts and revoke active sessions.
@@ -116,7 +128,23 @@ Confidence is **High** for the initial access, user execution, trusted-binary ab
 - Block validated file, domain, URL, address, and certificate indicators.
 - Hunt for the same process lineage, commands, payloads, accounts, and remote-service activity.
 - Activate ransomware containment procedures if encryption behavior is confirmed.
+
+## Remediation Recommendations
+
 - Rebuild affected endpoints when integrity cannot be established.
+- Rotate exposed credentials, tokens, certificates, and secrets.
+- Restrict remote services and workstation-to-workstation communication.
+- Restore affected data only from verified clean backups.
+- Validate containment across endpoint, identity, and network telemetry.
+
+## Detection Improvements
+
+- Correlate inbound attachments with suspicious process ancestry.
+- Alert on trusted Windows binaries with uncommon parents, arguments, paths, or network behavior.
+- Correlate credential-related activity with new authentication and remote-service events.
+- Detect high-volume file changes, recovery inhibition, and other ransomware-like behavior.
+
+See [Recommendations](recommendations.md) for prioritized hardening and recovery actions.
 
 ## Scope and Publication Limitations
 

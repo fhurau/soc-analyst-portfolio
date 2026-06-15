@@ -19,7 +19,7 @@
 - Determine whether the same credential was reused on other systems.
 - Confirm the source address against approved remote-access infrastructure.
 
-## Recovery
+## Remediation and Recovery
 
 - Remove unauthorized accounts and configuration changes.
 - Rebuild or restore the host if investigation cannot establish system integrity.

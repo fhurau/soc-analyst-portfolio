@@ -80,6 +80,18 @@ The supplied evidence supports:
 
 The public evidence does not independently establish persistence, privilege escalation, credential theft, lateral movement, collection, or exfiltration.
 
+## Timeline Reconstruction
+
+The reconstructed sequence covers phishing delivery, document execution, macro or script activity, suspicious process lineage, staged artifacts, memory findings, and outbound communication. See [Incident Timeline](timeline.md).
+
+## Evidence Reviewed
+
+The investigation reviewed the phishing email, malicious document, embedded logic, process tree, file artifacts, memory image, network connections, and potential C2 indicators. See [Evidence Reviewed](evidence-reviewed.md) for methods and limitations.
+
+## MITRE ATT&CK Mapping
+
+Confirmed behavior maps to spearphishing attachment, malicious-file user execution, and command or scripting activity. Obfuscation, ingress transfer, and application-layer C2 remain conditional. See [MITRE ATT&CK Mapping](mitre-mapping.md).
+
 ## Impact Assessment
 
 | Impact Area | Assessment |
@@ -91,13 +103,13 @@ The public evidence does not independently establish persistence, privilege esca
 | Data loss | Not established |
 | Business risk | High due to successful code execution and staged follow-on activity |
 
-## Verdict
+## Analyst Verdict
 
 **True positive: malicious document-led endpoint compromise.**
 
 Confidence is **High** because independent email, document, process, memory, file, and network artifacts support a consistent attack chain. No threat-actor attribution is made.
 
-## Response Actions
+## Containment Recommendations
 
 - Isolate `HR-WS-01` while preserving volatile evidence.
 - Quarantine the phishing message and attachment across the mail environment.
@@ -105,7 +117,23 @@ Confidence is **High** because independent email, document, process, memory, fil
 - Block validated sender, file, domain, URL, and address indicators.
 - Secure `HR-USER-01` and invalidate sessions if credential exposure cannot be excluded.
 - Hunt for matching document, process, file, memory, and network indicators on other systems.
+
+## Remediation Recommendations
+
 - Rebuild or restore the endpoint if integrity cannot be demonstrated.
+- Restrict active content in untrusted documents.
+- Apply endpoint controls to high-risk document child processes and script interpreters.
+- Rotate credentials and secrets accessible from the affected endpoint.
+- Validate system integrity before returning the endpoint to service.
+
+## Detection Improvements
+
+- Alert when document applications spawn script interpreters, command shells, or unusual binaries.
+- Correlate inbound attachments with child-process creation, new files, and outbound communication.
+- Detect staged files launched shortly after document execution.
+- Retain process ancestry and memory-relevant telemetry for investigation.
+
+See [Recommendations](recommendations.md) for prioritized actions and validation guidance.
 
 ## Scope and Publication Limitations
 

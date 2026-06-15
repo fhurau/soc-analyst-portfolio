@@ -70,21 +70,48 @@ The conclusion is based on cross-source correlation rather than any single artif
 
 The available evidence supports compromise of `FIN-WS-01`. This public report does not claim persistence, credential theft, lateral movement, or data exfiltration because those outcomes are not established by the supplied high-level evidence.
 
-## Verdict
+## Timeline Reconstruction
+
+The reconstructed sequence begins with phishing delivery, continues through attachment execution and PowerShell activity, and ends with suspicious outbound communication. See [Incident Timeline](timeline.md) for the relative event sequence and analytical notes.
+
+## Evidence Reviewed
+
+The investigation correlated email headers, attachment metadata, PowerShell execution logs, suspicious commands, packet-capture data, and network indicators. See [Evidence Reviewed](evidence-reviewed.md) for the evidence inventory, review method, and limitations.
+
+## MITRE ATT&CK Mapping
+
+Confirmed behavior maps to spearphishing attachment and PowerShell execution. Obfuscation and application-layer command and control remain conditional on artifact-level evidence. See [MITRE ATT&CK Mapping](mitre-mapping.md).
+
+## Analyst Verdict
 
 **True positive: phishing-led endpoint compromise.**
 
 Confidence is **High** because independent email, endpoint, and network artifacts support a consistent attack chain. Attribution to a named threat actor is not made.
 
-## Response Actions
+## Containment Recommendations
 
 - Isolate `FIN-WS-01` from the network.
 - Preserve the email, attachment, PowerShell logs, and packet capture.
 - Block validated sender, file, domain, URL, and address indicators.
 - Reset the affected user's credentials and invalidate active sessions if credential exposure cannot be excluded.
 - Search for the same message, attachment, execution pattern, and destinations across the environment.
+
+## Remediation Recommendations
+
 - Reimage or restore the endpoint if system integrity cannot be confirmed.
+- Strengthen email attachment controls and external-sender protections.
+- Restrict risky Office child-process and script behavior.
+- Confirm that malicious artifacts and unauthorized persistence are absent.
 - Increase monitoring after recovery.
+
+## Detection Improvements
+
+- Correlate inbound attachments with subsequent PowerShell execution.
+- Alert when Office or archive-handling processes spawn PowerShell unexpectedly.
+- Correlate suspicious PowerShell activity with new outbound network communication.
+- Tune detections against approved administrative and automation activity.
+
+See [Recommendations](recommendations.md) for prioritized containment, hardening, recovery, and validation actions.
 
 ## Scope and Publication Limitations
 

@@ -11,7 +11,7 @@ The timeline uses relative time because exact challenge timestamps could disclos
 | `T0 + [REDACTED]` | Packet capture | `FIN-WS-01` | Outbound connection to `[REDACTED-DESTINATION]` | Suspicious post-execution communication |
 | `T0 + [REDACTED]` | Correlated evidence | `FIN-WS-01` | Email, endpoint, and network events aligned | Endpoint compromise confirmed |
 
-## Reconstruction
+## Attack Sequence
 
 ```text
 Invoice-themed phishing email
@@ -29,7 +29,7 @@ Outbound network communication
 Cross-source incident confirmation
 ```
 
-## Analytical Notes
+## Timeline Notes
 
 - Relative ordering is supported by timestamps in the reviewed artifacts.
 - Exact timestamps, filenames, commands, and destinations are intentionally redacted.

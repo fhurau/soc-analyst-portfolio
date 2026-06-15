@@ -36,7 +36,7 @@
 - Ensure EDR captures process ancestry, file writes, network connections, and memory-relevant telemetry.
 - Apply least privilege to limit the impact of user-triggered code execution.
 
-## Detection Engineering
+## Detection Improvements
 
 - Alert when document applications spawn script interpreters, command shells, or unusual binaries.
 - Correlate inbound attachments with child-process creation and new outbound communication.

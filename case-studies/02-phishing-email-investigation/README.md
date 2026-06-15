@@ -1,5 +1,5 @@
-# Phishing Email Investigation
+# Reserved Case Study: Phishing Email Investigation
 
-Placeholder for a future case study covering the analysis and triage of a suspected phishing email.
+This directory is reserved for a future phishing investigation.
 
-No investigation evidence or findings have been added.
+No incident report, evidence, verdict, ATT&CK mapping, or recommendations have been published. It should not be interpreted as completed portfolio evidence.

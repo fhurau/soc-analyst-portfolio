@@ -38,7 +38,7 @@
 - Restrict unnecessary outbound protocols and apply egress filtering.
 - Inspect application-layer traffic according to legal, privacy, and operational requirements.
 
-## Logging and Detection Engineering
+## Detection Improvements
 
 - Deploy and tune Sysmon to capture process creation, network connections, DNS queries, and file creation.
 - Retain parent image, child image, command line, hashes, user, process IDs, and destination fields.

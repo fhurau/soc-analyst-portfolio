@@ -35,7 +35,7 @@
 - Apply least privilege so standard users cannot make unnecessary system-level changes.
 - Ensure EDR prevention and behavioral monitoring cover script interpreters and downloaded content.
 
-## Detection Engineering
+## Detection Improvements
 
 - Correlate inbound messages containing attachments with subsequent script-interpreter execution.
 - Alert when Office or archive-handling processes spawn PowerShell unexpectedly.
