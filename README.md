@@ -18,8 +18,10 @@ My software engineering background gives me a strong foundation in backend syste
 | Case Study | Focus |
 | --- | --- |
 | [Brute Force to Persistence](case-studies/01-bruteforce-to-persistence/) | Authentication activity, attack progression, and persistence investigation |
-| [Phishing Email Investigation](case-studies/02-phishing-email-investigation/) | Email triage, indicator analysis, and incident assessment |
-| [PowerShell Data Exfiltration](case-studies/03-powershell-data-exfiltration/) | PowerShell activity, host telemetry, and potential data exfiltration |
+| [Boogeyman 1 Incident Report](case-studies/02-boogeyman-1-incident-report/) | Spoiler-safe SOC investigation and incident reporting |
+| [Boogeyman 2 Incident Report](case-studies/03-boogeyman-2-incident-report/) | Spoiler-safe multi-source investigation and attack reconstruction |
+| [Boogeyman 3 Incident Report](case-studies/04-boogeyman-3-incident-report/) | Spoiler-safe threat investigation, scoping, and response analysis |
+| [Tempest Incident Report](case-studies/05-tempest-incident-report/) | Spoiler-safe endpoint and network incident investigation |
 
 ## Target Roles
 
