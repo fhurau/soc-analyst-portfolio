@@ -1,0 +1,31 @@
+# Detects Windows Security Event ID 4720. This event should be reviewed
+# against approved account-provisioning activity and authorized administrators.
+title: New Local User Account Created
+id: 5238839a-3474-418a-8b0b-c6f56492bc48
+status: test
+description: Detects the creation of a new local user account through Windows Security Event ID 4720. Adversaries may create local accounts to maintain persistence.
+author: Yudha
+date: 2026-06-15
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4720
+    condition: selection
+fields:
+    - Computer
+    - SubjectUserName
+    - SubjectDomainName
+    - SubjectLogonId
+    - TargetUserName
+    - TargetDomainName
+    - TargetSid
+falsepositives:
+    - Authorized account creation by system administrators
+    - Accounts created by approved identity-management or provisioning tools
+    - Expected account creation during system deployment or maintenance
+level: medium
+tags:
+    - attack.persistence
+    - attack.t1136.001

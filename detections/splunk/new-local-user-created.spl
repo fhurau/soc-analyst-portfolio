@@ -1,0 +1,18 @@
+```
+Detection: New Local User Account Created
+
+Windows Security Event ID 4720 records the creation of a user account.
+Review the creator, newly created account, destination host, and creation time.
+
+Deployment notes:
+- Replace the index and sourcetype with values used in the target environment.
+- Field names may vary with the Windows TA, add-on, or ingestion pipeline.
+- Tune approved administrators and provisioning systems through a maintained lookup.
+```
+
+index=windows sourcetype="WinEventLog:Security" EventCode=4720
+| eval detection_name="New Local User Account Created"
+| eval severity="medium"
+| rename host AS destination_host
+| table _time detection_name severity destination_host SubjectUserName SubjectDomainName SubjectLogonId TargetUserName TargetDomainName TargetSid
+| sort 0 - _time
