@@ -1,5 +1,65 @@
 # Alert Report Generator
 
-Placeholder for a future security automation project that generates structured reports from alert data.
+## Project Purpose
 
-No implementation or sample output has been added.
+Alert Report Generator is a small Python tool that converts analyst input into a structured Markdown incident report. It provides a consistent starting point for documenting security alerts without requiring external libraries.
+
+## SOC Use Case
+
+The tool prompts the analyst for:
+
+- Alert title
+- Severity
+- Affected host
+- Affected user
+- Evidence summary
+- Analyst verdict
+- Recommended response
+
+It then creates a timestamped report containing incident details, an executive summary, affected entities, evidence, the analyst verdict, and response recommendations.
+
+## How to Run
+
+Python 3 is required. From this project directory, run:
+
+```bash
+python report_generator.py
+```
+
+On Windows, the Python launcher can also be used:
+
+```powershell
+py report_generator.py
+```
+
+Enter a value at each prompt. Severity accepts only `Low`, `Medium`, `High`, or `Critical`; capitalization is normalized automatically.
+
+The generated Markdown file is saved in the current directory.
+
+## Example Usage
+
+```text
+SOC Alert Report Generator
+--------------------------
+Alert title: Suspicious PowerShell Execution
+Severity (Low/Medium/High/Critical): High
+Affected host: LAB-WS01
+Affected user: lab.user
+Evidence summary: PowerShell launched an unusual child process.
+Analyst verdict: True positive requiring investigation.
+Recommended response: Isolate the host and review related process activity.
+
+Report created: suspicious-powershell-execution-20260615-143025.md
+```
+
+## Example Output Filename
+
+```text
+suspicious-powershell-execution-20260615-143025.md
+```
+
+The title is converted to a safe lowercase filename, and the timestamp prevents reports from overwriting one another.
+
+## Project Note
+
+This is a beginner-friendly SOC automation project. The code intentionally uses only the Python standard library and keeps the workflow simple enough to extend with additional report fields later.
